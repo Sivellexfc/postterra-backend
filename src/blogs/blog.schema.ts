@@ -1,29 +1,15 @@
-import { Prop, Schema } from '@nestjs/mongoose';
-import { Document, Types } from 'mongoose';
+import {Prop, Schema, SchemaFactory} from '@nestjs/mongoose';
+import mongoose, { Document, Types } from 'mongoose';
 
 export type BlogDocument = Blog & Document;
 
 @Schema({ timestamps: true })
-export class Blog {
-  @Prop({ required: true })
-  title: string;
-
-  @Prop({ type: String, required: true })
-  content: string;
-
-  @Prop({
-    type: [
-      {
-        type: { type: String, enum: ['diagram', 'draw'] },
-        refId: { type: Types.ObjectId },
-        position: { type: Number, required: true },
-      },
-    ],
-    default: [],
-  })
-  embeds: {
-    type: string;
-    refId: Types.ObjectId;
-    position: number;
-  }[];
+export class Blog extends Document {
+  @Prop() title: string;
+  @Prop({type:Object}) content: any;
+  @Prop() authorId: string;
+  @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'Drawing' })
+  drawingId: string;
 }
+export const BlogSchema = SchemaFactory.createForClass(Blog);
+

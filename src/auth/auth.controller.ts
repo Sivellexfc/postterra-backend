@@ -3,7 +3,7 @@ import { AuthService } from './auth.service';
 import { UsersService } from '../users/users.service';
 import {LoginUserDto} from "./dto/login-user.dto";
 
-@Controller('auth')
+@Controller('/api/v1/auth')
 export class AuthController {
     constructor(
         private authService: AuthService,
@@ -25,6 +25,7 @@ export class AuthController {
             loginUserDto.email,
             loginUserDto.password,
         );
+        console.log(user);
         return this.authService.login(user);
     }
 }

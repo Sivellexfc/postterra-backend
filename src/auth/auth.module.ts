@@ -11,11 +11,12 @@ import { JwtStrategy } from './jwt.strategy';
       UsersModule,
       PassportModule,
       JwtModule.register({
-      secret: 'SECRET_KEY',
-      signOptions: { expiresIn: '1h'}
+      secret: '665f7ff4f492f55c285cff7cd42bc0f2ab720699d8d44ed6350815354dec29a9',
+      signOptions: { expiresIn: '7d'}
       }),
   ],
   providers: [AuthService,JwtStrategy],
-  controllers: [AuthController]
+  controllers: [AuthController],
+    exports: [JwtModule],
 })
 export class AuthModule {}

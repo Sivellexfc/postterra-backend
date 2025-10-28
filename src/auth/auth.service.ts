@@ -22,9 +22,9 @@ export class AuthService {
   }
 
   login(user: any) {
-    const payload = { email: user.email, sub: user._id };
+    const payload = { email: user._doc.email, sub: user._doc._id.toString() };
     return {
-      access_token: this.jwtService.sign(payload),
+      access_token : this.jwtService.sign(payload),
     };
   }
 }
